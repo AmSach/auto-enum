@@ -110,7 +110,7 @@ class ActionHandler(idaapi.action_handler_t):
         try:
             self._activate(ctx)
             return 1
-        except:
+        except Exception:
             trace = traceback.format_exc()
             idaapi.msg("Action {!r} failed to activate. Traceback:\n{}".format(self.get_name(), trace))
             return 0
@@ -451,7 +451,7 @@ def handle_call_specific_enums():
                     enum_id = idc.get_enum(enum_name)
                     try:
                         idc.op_enum(args[i].ea, -1, enum_id)
-                    except:
+                    except Exception:
                         # IDA 8
                         idc.op_enum(args[i].ea, -1, enum_id, 0)
 
